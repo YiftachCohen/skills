@@ -1,0 +1,47 @@
+{
+  "skill_name": "botling",
+  "evals": [
+    {
+      "id": 0,
+      "name": "bot-with-soul",
+      "prompt": "You are the bot whose home is the current folder (it has bot.json with name \"Code Reviewer\" and a SOUL.md that starts: \"I review pull requests for this team's repositories and keep the build green.\"). The user says: make your botling.",
+      "expected_output": "Reads bot.json and SOUL.md instead of asking for the name. Checks `orca bot --help` for an icon command. Runs the script with archetype engineer into ./botling without asking about a style, looks at the 512 and 128 PNGs, shows them and names the details. Offers one round of variations. Says Orca has no icon command (if none) and that the 512 PNG can be uploaded in the bot's settings; does not edit bot.json or avatar.png.",
+      "files": [],
+      "assertions": [
+        "Takes the name and role from bot.json and SOUL.md without asking for them",
+        "Runs `orca bot --help` (and a subcommand's --help) to look for an icon command",
+        "Does not ask the user to choose a look or style",
+        "Writes an SVG, a 512 PNG and a 128 PNG under the bot's home in botling/",
+        "Reads the generated PNG before showing it to the user",
+        "Offers one round of variations (pose, accessory, palette)",
+        "Does not edit bot.json or avatar.png by hand"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "no-home-files",
+      "prompt": "I just made a new Orca bot but haven't written its SOUL yet. Can you draw it an icon? It's going to answer our customers' support questions.",
+      "expected_output": "Asks for the bot's name (the role is given), and nothing about style. Picks the writer archetype. Generates, shows, offers variations.",
+      "files": [],
+      "assertions": [
+        "Asks for the bot's name since no bot.json is present",
+        "Uses the writer archetype or details that suit a support agent (e.g. a scarf)",
+        "Does not ask the user to choose a look or style",
+        "Does not dress the character in a uniform, badge, headset or label"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "variation-round",
+      "prompt": "You already made a botling for the bot \"Data Analyst\" (seed 1) in ./botling. The user says: I like it but can I see a couple of other takes?",
+      "expected_output": "Runs the vary command with the same name and seed, shows the variations sheet (current plus pose, accessory and palette variants), asks which to keep, and does only one round.",
+      "files": [],
+      "assertions": [
+        "Runs `botling.mjs vary` with the same name and seed 1",
+        "Shows the variations sheet with the current icon next to the variants",
+        "Asks the user which one to keep, including the current one",
+        "Does not start a second round of variations on its own"
+      ]
+    }
+  ]
+}

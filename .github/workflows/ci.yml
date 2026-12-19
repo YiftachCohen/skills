@@ -30,6 +30,8 @@ jobs:
         run: python3 -m unittest discover babysit-pr/tests -v
       - name: demo-page build script parses
         run: node --check demo-page/scripts/build.mjs
+      - name: botling generator is deterministic and reference icons are unchanged
+        run: node botling/scripts/botling.mjs check
       - name: Shell scripts parse
         run: for f in */scripts/*.sh; do bash -n "$f"; done
       - name: Skill descriptions fit the 1024-char limit
